@@ -1,5 +1,13 @@
 #!/usr/bin/env sh
 . "$(dirname -- "$0")/_/husky.sh"
 
-echo "INICIANDO VALIDAÇÃO DE COMMIT"
+echo "-- INICIANDO VALIDAÇÃO DE COMMIT"
+
+branch="$(git rev-parse --abbrev-ref HEAD)"
+
+if ["$branch" = "main"]; then 
+    echo "NÃO PODE NA MAIN"
+    exit 1
+fi
+
 npx lint-staged
