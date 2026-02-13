@@ -1,0 +1,21 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+# PEGA O NOME DA BRANCH ATUAL
+local_branch="$(git rev-parse --abbrev-ref HEAD)"
+
+# DEFINE O PADRÃO 
+valid_branch_regex="^(feat|hotfix|chore|docs|test)\/[a-z0-9._-]+$"
+
+# MENSAGEM DE ERRO CASO NÃO BATA COM O PADRÃO
+message="Erro: Nome de branch inválido! O nome da sua branch é '$local_branch'. O padrão deve ser: tipo/nome-da-feature (ex:feat/minha-task)"
+
+# SE NÃO FOR A BRANCH 'MASTER' OU 'MAIN' (QUE JÁ EXISTEM), VALIDA O NOME
+if [ "$local_branch" != "master" ] && [ "$local_branch" != "main" ]; then
+    if ! echo "$local_branch" | grep -Eq "$valid_branch_regex"; then
+        echo "$message"
+        exit 1
+    fi
+fi
+
+exit
